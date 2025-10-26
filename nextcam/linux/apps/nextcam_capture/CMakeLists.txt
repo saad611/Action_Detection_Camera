@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.5)
+project(nextcam_capture C)
+set(CMAKE_C_STANDARD 11)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GST REQUIRED gstreamer-1.0 gstreamer-video-1.0)
+add_executable(nextcam_capture nextcam_capture.c)
+target_include_directories(nextcam_capture PRIVATE ${GST_INCLUDE_DIRS})
+target_link_libraries(nextcam_capture ${GST_LIBRARIES})

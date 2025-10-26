@@ -1,0 +1,10 @@
+[Unit]
+Description=NextCam RTSP server
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/nextcam-capture --rtsp --bitrate 4000000 --width 1920 --height 1080 --fps 30
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

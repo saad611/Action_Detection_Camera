@@ -1,0 +1,11 @@
+[Unit]
+Description=NextCam LTE bring-up
+After=network-pre.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/nextcam-lte up
+Restart=always
+
+[Install]
+WantedBy=multi-user.target

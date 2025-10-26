@@ -1,0 +1,37 @@
+/dts-v1/;
+/plugin/;
+
+/ {
+    fragment@0 {
+        target = <&csi>;
+        __overlay__ {
+            status = "okay";
+            port {
+                csi_ep: endpoint {
+                    data-lanes = <1 2>;
+                    clock-lanes = <0>;
+                    remote-endpoint = <&cam_out>;
+                };
+            };
+        };
+    };
+
+    fragment@1 {
+        target-path = "/";
+        __overlay__ {
+            i2c3: i2c@12340000 {
+                #address-cells = <1>;
+                #size-cells = <0>;
+                status = "okay";
+                camera@10 {
+                    compatible = "sony,imx219";
+                    reg = <0x10>;
+                    reset-gpios = <&gpio1 5 0>;
+                    port {
+                        cam_out: endpoint { remote-endpoint = <&csi_ep>; };
+                    };
+                };
+            };
+        };
+    };
+};
